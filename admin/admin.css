@@ -53,7 +53,6 @@ code {
 
 .spacer { flex: 1; }
 
-/* Top bar */
 
 .topbar {
 	display: flex;
@@ -86,7 +85,6 @@ code {
 .status[data-state="dirty"]::before { background: var(--warn); }
 .status[data-state="ok"]::before { background: var(--accent); }
 
-/* Buttons */
 
 .btn {
 	padding: 7px 14px;
@@ -149,7 +147,6 @@ code {
 
 .tabs { display: none; }
 
-/* Layout */
 
 .layout {
 	flex: 1;
@@ -166,7 +163,6 @@ code {
 	padding: 16px;
 }
 
-/* Editor cards and fields */
 
 .card {
 	padding: 0 16px;
@@ -225,7 +221,6 @@ input:focus, textarea:focus, select:focus {
 .thumb.round { width: 64px; height: 64px; border-radius: 50%; }
 .thumb.wide { width: 96px; height: 54px; }
 
-/* Repeating items (projects, links) */
 
 .list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 
@@ -265,7 +260,6 @@ input:focus, textarea:focus, select:focus {
 
 .list-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* Crop dialog */
 
 .crop-dialog { width: min(760px, calc(100vw - 32px)); }
 
@@ -295,7 +289,6 @@ input:focus, textarea:focus, select:focus {
 .crop-dialog.round .cropper-view-box,
 .crop-dialog.round .cropper-face { border-radius: 50%; }
 
-/* Preview */
 
 .preview {
 	display: flex;
@@ -327,7 +320,6 @@ input:focus, textarea:focus, select:focus {
 
 .stage.phone #frame { box-shadow: 0 0 0 1px var(--border); }
 
-/* Dialog */
 
 dialog {
 	width: min(480px, calc(100vw - 32px));
@@ -353,7 +345,6 @@ dialog p.error, .editor .error { color: var(--danger); }
 
 .dialog-actions { display: flex; gap: 8px; margin-top: 16px; }
 
-/* Toast */
 
 .toast {
 	position: fixed;
@@ -372,7 +363,6 @@ dialog p.error, .editor .error { color: var(--danger); }
 
 .toast.error { background: var(--danger); color: #ffffff; }
 
-/* Narrow screens: switch between editing and preview */
 
 @media (max-width: 900px) {
 	.layout { grid-template-columns: 1fr; }

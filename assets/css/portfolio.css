@@ -1,21 +1,14 @@
-/*
-	Additions on top of the Strata template (main.css is left as shipped).
-*/
 
-/* Header */
 
-	/* Tagline on its own line under the name, at every screen size. */
 	#header h1 .tagline {
 		display: block;
 	}
 
-	/* Any photo shows as a clean circle, whatever its shape. */
 	#header .image.avatar img {
 		aspect-ratio: 1 / 1;
 		object-fit: cover;
 	}
 
-	/* The background always fills the header, whatever its shape, under a dark shade. */
 	#header,
 	body.is-touch #header {
 		background-position: top left, top left, center center;
@@ -33,21 +26,36 @@
 
 	}
 
-/* Main */
 
-	/* Fills the space beside the header at any window size. */
 	#main {
 		max-width: none;
 	}
 
-	/* No divider above the first section that is showing. */
 	#main > section.is-first {
 		border-top: 0;
 		margin-top: 0;
 		padding-top: 0;
 	}
 
-/* Project cards */
+	#one ul.bullets {
+		column-gap: 2.5em;
+		columns: 2;
+		margin: 0;
+	}
+
+	#one ul.bullets li {
+		break-inside: avoid;
+		padding: 0.15em 0;
+	}
+
+	@media screen and (max-width: 736px) {
+
+		#one ul.bullets {
+			columns: 1;
+		}
+
+	}
+
 
 	.work-item .image.thumb img,
 	.work-item .image.thumb video {
@@ -55,7 +63,6 @@
 		object-fit: cover;
 	}
 
-	/* Diagrams and screenshots (PNGs) show whole on their card, on white. */
 	.work-item .image.thumb img[src$=".png"] {
 		background: #fff;
 		object-fit: contain;
@@ -71,7 +78,6 @@
 		margin: 1.25em 0 0 0;
 	}
 
-/* Education and leadership */
 
 	.resume-group {
 		margin: 0 0 2.5em 0;
@@ -81,7 +87,6 @@
 		margin-bottom: 0;
 	}
 
-	/* Group names read as labels, so they stand apart from the entry titles. */
 	.resume-group h3 {
 		font-size: 0.8em;
 		letter-spacing: 0.1em;
@@ -96,7 +101,6 @@
 		margin: 0;
 	}
 
-	/* Date on the right, or under the title when there isn't room. */
 	.resume-title {
 		column-gap: 1em;
 		display: flex;
@@ -109,9 +113,7 @@
 		white-space: nowrap;
 	}
 
-/* Certifications */
 
-	/* Always one line; it scrolls sideways when the screen is too narrow. */
 	.cert-row {
 		display: flex;
 		gap: 1em;
@@ -124,7 +126,6 @@
 		max-width: 16em;
 	}
 
-/* Project page */
 
 	#project .back {
 		border-bottom: 0;
@@ -133,12 +134,10 @@
 		margin: 0 0 2em 0;
 	}
 
-	/* The template lays a dotted texture over every picture; it greys out diagrams and screenshots (PNGs). */
 	.image:has(> img[src$=".png"]):not(:hover):before {
 		display: none;
 	}
 
-	/* Covers are cropped wide in the admin, so they show whole; a diagram never loses its edges. */
 	#project .cover img {
 		object-fit: cover;
 	}
@@ -198,7 +197,6 @@
 		text-align: center;
 	}
 
-	/* Two per row, every box the same shape, with tall videos shown whole. */
 	.gallery.grid .media-video video,
 	.gallery.grid .media-photo .image img {
 		aspect-ratio: 16 / 9;
@@ -215,7 +213,6 @@
 		object-position: 50% 10%;
 	}
 
-	/* Videos stay clear until hovered, when they get the same View label as photos. */
 	.gallery.grid .video-link:before {
 		opacity: 0 !important;
 	}
@@ -260,7 +257,6 @@
 		font-weight: 600;
 	}
 
-	/* Project story: what you did first, then the main video, then the supporting clips. */
 	#project .eyebrow {
 		color: #49bf9d;
 		font-size: 0.8em;
@@ -360,7 +356,6 @@
 		object-fit: cover;
 	}
 
-	/* Rows fill up instead of leaving gaps: four tall clips side by side, two photos in two halves. */
 	.gallery.grid.tall.count-4 {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
@@ -374,7 +369,6 @@
 		object-position: 50% 78%;
 	}
 
-	/* A wide banner, so "What I did" is on the first screen. */
 	#project .cover.banner img {
 		aspect-ratio: 5 / 2;
 		max-height: none;
@@ -407,8 +401,6 @@
 
 	}
 
-	/* Flowing project page: a cover that opens full size, a line or two of text, then the media in rows
-	   where every photo and video keeps its own shape (content.js sizes each row to fill the width). */
 	#project .flow-cover {
 		margin: 0 0 2em 0;
 	}
@@ -417,7 +409,6 @@
 		cursor: zoom-in;
 	}
 
-	/* The cover keeps its own shape and always fits on screen whole, so a diagram never loses its edges. */
 	#project .flow-cover .image img {
 		aspect-ratio: auto;
 		height: auto;
@@ -432,6 +423,27 @@
 
 	.flow .caption {
 		margin: 0.5em 0 0 0;
+	}
+
+	#project h3.flow-heading {
+		border-top: solid 2px #efefef;
+		margin: 3em 0 0 0;
+		padding-top: 1.75em;
+		position: relative;
+	}
+
+	#project h3.flow-heading:before {
+		background: #49bf9d;
+		content: '';
+		height: 2px;
+		left: 0;
+		position: absolute;
+		top: -2px;
+		width: 3em;
+	}
+
+	#project .flow-heading + .flow {
+		margin-top: 1.25em;
 	}
 
 	#project .project-text p {
@@ -462,7 +474,6 @@
 		width: 100%;
 	}
 
-	/* The picture's height until content.js sizes the row. */
 	.flow-item > :first-child {
 		height: 340px;
 	}

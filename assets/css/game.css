@@ -1,8 +1,4 @@
-/*
-	Game mode: the switch, the dark theme and the pieces of the game.
-*/
 
-/* Switch */
 
 	@font-face {
 		font-display: swap;
@@ -72,7 +68,6 @@
 		color: #4ade80;
 	}
 
-/* Dark theme */
 
 	body.game-on {
 		background: #14161b;
@@ -107,7 +102,6 @@
 		color: #6b7280;
 	}
 
-/* Counter and messages */
 
 	#game-hud {
 		display: none;
@@ -158,7 +152,6 @@
 		display: none;
 	}
 
-/* Room for the slabs, and sections waiting for their star */
 
 	body.game-playing #main > section {
 		border-top: 0;
@@ -172,7 +165,6 @@
 		user-select: none;
 	}
 
-	/* A soft shadow blurs the symbols, because a real blur filter on whole sections made the game stutter. */
 	.game-locked .game-symbols {
 		color: transparent;
 		text-shadow: 0 0 5px rgba(156, 199, 245, 0.75);
@@ -209,7 +201,6 @@
 		z-index: 2;
 	}
 
-/* Words turning from symbols back into text when a section unlocks */
 
 	.game-word {
 		position: relative;
@@ -232,7 +223,6 @@
 		white-space: nowrap;
 	}
 
-	/* Fading the colour is far lighter than fading hundreds of separate layers. */
 	.game-word.decode .game-real,
 	.game-word.decode .game-symbols {
 		transition: color 0.5s ease var(--delay, 0s);
@@ -246,7 +236,6 @@
 		color: transparent;
 	}
 
-/* The slabs, the star and the character */
 
 	#game-layer {
 		left: 0;
@@ -266,7 +255,6 @@
 		transition: left 0.45s ease, width 0.45s ease;
 	}
 
-	/* The polished shine. */
 	.game-slab:after {
 		background: linear-gradient(105deg, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0.35) 38%, rgba(255, 255, 255, 0) 44%);
 		bottom: 0;
@@ -328,7 +316,6 @@
 		to { opacity: 0; transform: translateY(-40px) scale(1.8); }
 	}
 
-/* Touch buttons */
 
 	#game-pad {
 		bottom: 16px;

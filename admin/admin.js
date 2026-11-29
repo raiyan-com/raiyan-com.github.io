@@ -1,5 +1,3 @@
-// Portfolio admin: edits content.json and saves it, along with any uploaded
-// images or files, to the site's GitHub repository through the GitHub API.
 
 const PLATFORMS = {
 	github: 'GitHub',
@@ -12,7 +10,6 @@ const PLATFORMS = {
 	website: 'Website'
 };
 
-// Shapes offered in the crop tool. NaN means any shape.
 const ASPECTS = {
 	free: ['Free', NaN],
 	square: ['Square', 1],
@@ -21,9 +18,12 @@ const ASPECTS = {
 	tall: ['Tall', 9 / 16]
 };
 
+const SECTION_HINT = 'Rows layouts only. Items in a row with the same heading are shown together under it.';
+
 const PHOTO_FIELDS = [
 	{ key: 'src', label: 'Photo', type: 'image', crop: { aspects: ['free', 'photo', 'square', 'wide'] }, thumb: 'wide', maxSize: 2000, required: true },
-	{ key: 'caption', label: 'Caption (optional)' }
+	{ key: 'caption', label: 'Caption (optional)' },
+	{ key: 'section', label: 'Section heading (optional)', hint: SECTION_HINT }
 ];
 
 const VIDEO_FIELDS = [
@@ -36,12 +36,12 @@ const VIDEO_FIELDS = [
 		hint: 'Paste a YouTube, Vimeo or Google Drive link (works best), or upload a short clip under 25 MB.'
 	},
 	{ key: 'caption', label: 'Caption (optional)' },
+	{ key: 'section', label: 'Section heading (optional)', hint: SECTION_HINT },
 	{ key: 'preview', label: 'Small looping copy (optional)', type: 'link', accept: 'video/*', hint: 'A smaller version that plays in the box so the page stays smooth. The pop-up still plays the full video.' },
 	{ key: 'brightness', label: 'Brightness (optional)', placeholder: '100', hint: 'For uploaded clips. Below 100 is darker, for example 75.' },
 	{ key: 'poster', label: 'Still before it plays (optional)', type: 'image', crop: { aspects: ['free', 'tall', 'wide', 'square'] }, thumb: 'wide', maxSize: 1600, hint: 'Shown until the video is played, for clips that start on a black frame.' }
 ];
 
-// What the editor shows. Each section edits content[path], or the top level when there is no path.
 const SCHEMA = [
 	{
 		title: 'Header',
@@ -58,7 +58,7 @@ const SCHEMA = [
 		path: 'about',
 		fields: [
 			{ key: 'heading', label: 'Heading' },
-			{ key: 'text', label: 'Text', type: 'textarea', rows: 6, hint: 'Leave a blank line to start a new paragraph.' },
+			{ key: 'text', label: 'Text', type: 'textarea', rows: 6, hint: 'Leave a blank line to start a new paragraph. Start each line with "- " for bullet points.' },
 			{ key: 'buttonLabel', label: 'Button text', hint: 'For example "My resume". Leave empty to hide the button.' },
 			{ key: 'buttonLink', label: 'Button link', type: 'link', hint: 'A web address, or upload a file such as a PDF.' }
 		]
@@ -73,12 +73,13 @@ const SCHEMA = [
 				key: 'items',
 				type: 'list',
 				itemName: 'project',
-				summary: item => item.title || 'Untitled project',
+				summary: item => (item.title || 'Untitled project') + (item.visibility === 'hidden' ? ' (hidden)' : ''),
 				thumbnail: item => item.image,
 				onOpen: index => previewProject(index),
 				add: [{ label: '+ Add project', run: () => [{ title: 'New project', description: '', image: '', details: '', media: [], link: '', linkLabel: '' }] }],
 				fields: [
 					{ key: 'title', label: 'Title' },
+					{ key: 'visibility', label: 'Show on the site', type: 'select', options: { '': 'Shown', hidden: 'Hidden for now' }, hint: 'A hidden project stays saved and still shows in this preview, but not on your live site.' },
 					{ key: 'description', label: 'Short description', type: 'textarea', rows: 3, hint: 'Shown on the project card on your home page.' },
 					{ key: 'image', label: 'Cover image', type: 'image', crop: { aspects: ['wide'] }, thumb: 'wide', maxSize: 1600 },
 					{ key: 'coverVideo', label: 'Cover video (optional)', type: 'link', accept: 'video/*', hint: 'Plays on a loop on the project card instead of the cover image. Use an uploaded clip under 25 MB.' },
@@ -216,11 +217,11 @@ const EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'web
 
 const state = {
 	content: null,
-	saved: '',                 // content as last loaded or saved, to spot unsaved changes
-	files: new Map(),          // uploaded path -> data URL, so it shows before GitHub has it
-	unsaved: new Set(),        // uploaded paths not sent to GitHub yet
-	openItems: new WeakSet(),  // list items expanded in the editor
-	previewProject: null,      // project shown in the preview, or null for the home page
+	saved: '',
+	files: new Map(),
+	unsaved: new Set(),
+	openItems: new WeakSet(),
+	previewProject: null,
 	device: 'desktop',
 	saving: false,
 	saveAfterConnect: false
@@ -239,7 +240,6 @@ const dialog = $('settings');
 const form = $('settings-form');
 const cropDialog = $('crop');
 
-// ---------------------------------------------------------------- helpers
 
 function el(tag, props = {}, ...children) {
 	const node = document.createElement(tag);
@@ -305,7 +305,6 @@ function changed() {
 	previewTimer = setTimeout(sendPreview, 120);
 }
 
-// ---------------------------------------------------------------- uploads
 
 function pickFiles(accept, multiple = false) {
 	return new Promise(resolve => {
@@ -331,14 +330,12 @@ function readAsDataUrl(file) {
 	});
 }
 
-// Turns a photo upright and scales it down so the site stays fast.
 async function shrinkImage(file, maxSize, quality = 0.85) {
 	const bitmap = await createImageBitmap(file).catch(() => null);
 	if (!bitmap) throw new Error(`Couldn't open ${file.name}. Try a JPG or PNG.`);
 	const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
 	const canvas = el('canvas', { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
 	canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-	// PNGs keep their transparency; everything else becomes a JPG.
 	return canvas.toDataURL(file.type === 'image/png' ? 'image/png' : 'image/jpeg', quality);
 }
 
@@ -357,7 +354,6 @@ function storeUpload(dataUrl, fileName) {
 	return path;
 }
 
-// Image fields: pick a file, then crop it.
 async function chooseImage(f) {
 	const [file] = await pickFiles('image/*');
 	if (!file) return null;
@@ -369,7 +365,6 @@ async function chooseImage(f) {
 	return cropped && storeUpload(cropped, file.name);
 }
 
-// Crop an image that is already on the page; the result is saved as a new file.
 async function recropImage(f, path) {
 	if (!window.Cropper) throw new Error("The crop tool didn't load. Check your internet connection and reload the page.");
 	const mime = /\.png$/i.test(path) ? 'image/png' : 'image/jpeg';
@@ -377,7 +372,6 @@ async function recropImage(f, path) {
 	return cropped && storeUpload(cropped, path.split('/').pop());
 }
 
-// Link fields: any file, e.g. a PDF or a video clip.
 async function uploadFile(accept) {
 	const [file] = await pickFiles(accept);
 	if (!file) return null;
@@ -386,7 +380,6 @@ async function uploadFile(accept) {
 	return storeUpload(dataUrl, file.name);
 }
 
-// "+ Add photos" takes several at once; each can be cropped afterwards.
 async function addPhotos() {
 	const added = [];
 	for (const file of await pickFiles('image/*', true)) {
@@ -401,7 +394,6 @@ async function addPhotos() {
 	return added;
 }
 
-// ---------------------------------------------------------------- crop dialog
 
 let cropper = null;
 let cropRequest = null;
@@ -458,7 +450,6 @@ $('crop-done').addEventListener('click', () => {
 	if (!cropper || !cropRequest) return;
 	const { maxSize, mime } = cropRequest;
 	try {
-		// Crop at full size, then scale down (Cropper's own maxWidth shrinks the photo before cropping).
 		const full = cropper.getCroppedCanvas({
 			imageSmoothingEnabled: true,
 			imageSmoothingQuality: 'high',
@@ -476,7 +467,6 @@ $('crop-done').addEventListener('click', () => {
 });
 
 $('crop-cancel').addEventListener('click', () => finishCrop(null));
-// Esc closes the dialog. A late close event from an earlier crop must not cancel a new one.
 cropDialog.addEventListener('close', () => { if (!cropDialog.open) finishCrop(null); });
 
 for (const button of document.querySelectorAll('[data-crop]')) {
@@ -491,7 +481,6 @@ for (const button of document.querySelectorAll('[data-crop]')) {
 	});
 }
 
-// ---------------------------------------------------------------- editor
 
 function renderEditor() {
 	editor.replaceChildren(...SCHEMA.map(section => {
@@ -641,7 +630,6 @@ function renderList(obj, f) {
 				return el('details', {
 					className: 'item',
 					open: state.openItems.has(item),
-					// Redraws reopen items too; only a click on a closed item counts as opening it.
 					ontoggle: event => {
 						if (!event.target.open) state.openItems.delete(item);
 						else if (!state.openItems.has(item)) {
@@ -684,9 +672,7 @@ function renderList(obj, f) {
 	return f.label ? field(f, wrap, true) : wrap;
 }
 
-// ---------------------------------------------------------------- preview
 
-// project: a project index or null for the home page; leave it out to keep the current page.
 function sendPreview(project) {
 	if (!state.content) return;
 	const message = { type: 'portfolio:preview', content: state.content, uploads: Object.fromEntries(state.files) };
@@ -735,7 +721,6 @@ for (const button of document.querySelectorAll('.tabs button')) {
 	});
 }
 
-// ---------------------------------------------------------------- GitHub
 
 function loadSettings() {
 	try {
@@ -750,11 +735,9 @@ function storeSettings(settings) {
 		if (settings) localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 		else localStorage.removeItem(SETTINGS_KEY);
 	} catch {
-		// Private windows can block storage; the connection then lasts until the tab closes.
 	}
 }
 
-// On yourname.github.io the repository can be worked out from the address.
 function guessRepo() {
 	const host = location.hostname;
 	if (!host.endsWith('.github.io')) return { owner: '', repo: '' };
@@ -814,12 +797,10 @@ async function putFile(path, base64, message) {
 	});
 }
 
-// ---------------------------------------------------------------- load and save
 
 async function loadContent() {
 	let text = null;
 
-	// The repository is newer than the live site for about a minute after each save.
 	if (github) {
 		try {
 			text = (await getFile('content.json'))?.text ?? null;
@@ -836,7 +817,6 @@ async function loadContent() {
 
 	state.content = JSON.parse(text);
 	renderEditor();
-	// The editor fills in empty lists and sections, so compare against the content after that.
 	state.saved = JSON.stringify(state.content);
 	updateStatus();
 	sendPreview();
@@ -857,7 +837,6 @@ async function save() {
 	const snapshot = JSON.stringify(state.content);
 	try {
 		for (const path of [...state.unsaved]) {
-			// Skip files that were replaced or removed before saving.
 			if (snapshot.includes(JSON.stringify(path))) {
 				updateStatus(`Uploading ${path.split('/').pop()}…`);
 				const dataUrl = state.files.get(path);
@@ -879,7 +858,6 @@ async function save() {
 	}
 }
 
-// ---------------------------------------------------------------- settings dialog
 
 function showSettingsError(message) {
 	const node = $('settings-error');
@@ -948,7 +926,6 @@ $('disconnect').addEventListener('click', () => {
 	toast('Disconnected. The access key was removed from this browser.');
 });
 
-// ---------------------------------------------------------------- start
 
 connectBtn.addEventListener('click', openSettings);
 saveBtn.addEventListener('click', save);

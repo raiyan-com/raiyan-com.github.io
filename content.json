@@ -1,13 +1,13 @@
 {
 	"header": {
 		"name": "Mohammad Raiyan",
-		"tagline": "Wearable Robotics | Embedded AI | Human Sensing",
+		"tagline": "",
 		"avatar": "images/uploads/1793336317687-467487569_1109526263693543_8422092300348.jpg",
 		"background": "images/uploads/background.jpg"
 	},
 	"about": {
-		"heading": "About Myself",
-		"text": "I'm a computer science student at Essex County College working across wearable robotics, embedded AI, and human sensing. As an undergraduate research assistant at NJIT's AnyMotion Lab, I collected synchronized human-motion data from 20 participants.\n\nI work in Python, C++, Java, and Unity, with hands-on experience in motion capture, EMG, IMUs, and eye tracking. Right now I'm developing an eye-tracking VR training simulation of the Leica BLK2GO 3D scanner, which an NJIT professor has adopted for a civil engineering course.",
+		"heading": "Research Interests",
+		"text": "- Artificial intelligence\n- Large language models (LLMs)\n- Machine learning and computer vision\n- Robotics and wearable robotics\n- Embedded AI on edge devices\n- 3D modeling and CAD\n- VR development\n- Human sensing: EEG, motion capture, EMG, IMUs, eye tracking",
 		"buttonLabel": "",
 		"buttonLink": ""
 	},
@@ -24,12 +24,52 @@
 						"type": "video",
 						"src": "videos/leica-blk2go.mp4",
 						"caption": "",
-						"poster": "images/uploads/leica-poster.jpg"
+						"poster": "images/uploads/leica-poster.jpg",
+						"preview": "videos/loops/leica-blk2go.mp4",
+						"ratio": "9:16"
+					},
+					{
+						"type": "video",
+						"src": "videos/leica-class-1.mp4",
+						"caption": "",
+						"preview": "videos/loops/leica-class-1.mp4",
+						"ratio": "9:16",
+						"section": "In an NJIT civil engineering class"
+					},
+					{
+						"type": "video",
+						"src": "videos/leica-class-2.mp4",
+						"caption": "",
+						"preview": "videos/loops/leica-class-2.mp4",
+						"ratio": "9:16",
+						"section": "In an NJIT civil engineering class"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/leica-class-photo-1.jpg",
+						"caption": "",
+						"ratio": "1500:2000",
+						"section": "In an NJIT civil engineering class"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/leica-class-photo-2.jpg",
+						"caption": "",
+						"ratio": "1500:2000",
+						"section": "In an NJIT civil engineering class"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/leica-class-photo-4.jpg",
+						"caption": "",
+						"ratio": "2000:1500",
+						"section": "In an NJIT civil engineering class"
 					}
 				],
 				"link": "",
 				"linkLabel": "",
-				"eyebrow": "Independent Research, Oct 2026 – Present"
+				"eyebrow": "Independent Research, Oct 2026 – Present",
+				"layout": "flow"
 			},
 			{
 				"title": "AnyMotion Lab, NJIT",
@@ -92,11 +132,169 @@
 				"title": "STEM Success Academy, NJIT",
 				"description": "Intensive engineering program on the Electrical and Computer Engineering track. Won 1st place in a cantilever design competition.",
 				"image": "images/uploads/stem-cover.jpg",
-				"details": "Coursework in circuits, op-amps, logic, signals, microcontrollers, SolidWorks and robot kinematics. Built an illuminated lab sign at the NJIT Makerspace.\n\n**1st place in the cantilever design competition.**",
-				"media": [],
+				"details": "**1st place in the cantilever design competition.**",
+				"media": [
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-flange.png",
+						"caption": "Pipe flange",
+						"ratio": "882:1194",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-flange-top.png",
+						"caption": "Pipe flange, top",
+						"ratio": "690:985",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-tube.png",
+						"caption": "Bent tube, 3D sweep",
+						"ratio": "597:707",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-tube-side.png",
+						"caption": "Bent tube, side",
+						"ratio": "578:641",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-spring.png",
+						"caption": "Coil spring, helix sweep",
+						"ratio": "531:874",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-sw-spring-angle.png",
+						"caption": "Coil spring, angled",
+						"ratio": "928:932",
+						"section": "SolidWorks"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-impedance.png",
+						"caption": "RLC impedance",
+						"ratio": "1440:810",
+						"section": "Frequency and AC circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-resonance.png",
+						"caption": "Resonance",
+						"ratio": "1440:810",
+						"section": "Frequency and AC circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-rlc.png",
+						"caption": "RLC circuits at resonance",
+						"ratio": "1440:810",
+						"section": "Frequency and AC circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-rlc-sim.png",
+						"caption": "My simulation: RLC phase shift",
+						"ratio": "1200:632",
+						"section": "Frequency and AC circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-summing.png",
+						"caption": "Summing amplifier",
+						"ratio": "1440:810",
+						"section": "Op-amps"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-dac.png",
+						"caption": "Digital to analog converter",
+						"ratio": "1440:810",
+						"section": "Op-amps"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-noninverting.png",
+						"caption": "My simulation: non-inverting amplifier",
+						"ratio": "1200:642",
+						"section": "Op-amps"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-circuit-opamp.png",
+						"caption": "My simulation: inverting amplifier",
+						"ratio": "1024:525",
+						"section": "Op-amps"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-sop.png",
+						"caption": "Sum of products",
+						"ratio": "1440:810",
+						"section": "Logic circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-simplify.png",
+						"caption": "Boolean simplification",
+						"ratio": "1440:810",
+						"section": "Logic circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-kmap.png",
+						"caption": "Karnaugh maps",
+						"ratio": "1440:810",
+						"section": "Logic circuits"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-course-logic-circuit.png",
+						"caption": "The simplified circuit",
+						"ratio": "1440:810",
+						"section": "Logic circuits"
+					},
+					{
+						"type": "video",
+						"src": "videos/stem-lightbox.mp4",
+						"caption": "Laser-cut light box: box designed in Onshape (CAD), engraved logo in Adobe Express",
+						"preview": "videos/loops/stem-lightbox.mp4",
+						"ratio": "9:16",
+						"section": "Makerspace"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-blinker.jpg",
+						"caption": "LED blinker circuit for the light box",
+						"ratio": "1500:2000",
+						"section": "Makerspace"
+					},
+					{
+						"type": "video",
+						"src": "videos/stem-cantilever.mp4",
+						"caption": "Loading weights in the cantilever competition",
+						"preview": "videos/loops/stem-cantilever.mp4",
+						"ratio": "9:16",
+						"section": "Makerspace"
+					},
+					{
+						"type": "image",
+						"src": "images/uploads/stem-trophy.jpg",
+						"caption": "1st place trophy, cantilever design competition",
+						"ratio": "1080:1920",
+						"section": "Makerspace"
+					}
+				],
 				"link": "",
 				"linkLabel": "",
-				"eyebrow": "Newark College of Engineering, ECE Track, Summer 2026"
+				"eyebrow": "Newark College of Engineering, ECE Track, Summer 2026",
+				"layout": "flow"
 			},
 			{
 				"title": "Zero-G Laser Tag",

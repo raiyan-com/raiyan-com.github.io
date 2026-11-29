@@ -1,11 +1,6 @@
-/*
-	Game mode. The switch at the top right turns the page dark and locks each section
-	behind a star. Walk and jump along the slabs to collect the stars and open the sections.
-*/
 
 (function($) {
 
-	// The admin preview shows the plain page.
 		if (new URLSearchParams(window.location.search).has('preview'))
 			return;
 
@@ -25,19 +20,16 @@
 			ArrowUp: 'jump', KeyW: 'jump', Space: 'jump'
 		},
 
-		// Positions of each pose in images/game/character.png.
 		poses = { idle: 0, idleAlt: 1, blink: 2, walk: 3, jump: 5, fall: 6 },
 
-		// Movement, in pixels and seconds.
 		speed = 320,
 		gravity = 2300,
 		jumpSpeed = 830,
 		maxFall = 1400,
 
-		// A jump still counts this long after leaving a slab, or this long before landing.
 		forgiveness = 0.12,
 
-		floorGap = 56,       // space between a floor and the section under it
+		floorGap = 56,
 		floorHeight = 32,
 		slabHeight = 26,
 		starWidth = 42,
@@ -64,7 +56,6 @@
 		observer,
 		$switch, $count, $message, $layer, $player, $squash, $sprite;
 
-	// Saved for this visit only, so opening a project and coming back keeps your progress.
 
 		function load() {
 			try {
@@ -82,13 +73,11 @@
 			catch (e) {}
 		}
 
-	// Helpers.
 
 		function clamp(value, low, high) {
 			return Math.max(low, Math.min(high, value));
 		}
 
-		// The level the player is working on.
 		function currentIndex() {
 			return Math.min(state.unlocked, levels.length - 1);
 		}
@@ -97,7 +86,6 @@
 			return index < state.unlocked && index < levels.length - 1;
 		}
 
-	// Switch, counter and touch buttons.
 
 		function buildInterface() {
 			$switch = $('<button type="button" id="game-switch" role="switch" aria-checked="false">' +
@@ -169,7 +157,6 @@
 				press(action, event.type === 'keydown');
 		}
 
-	// Start and stop.
 
 		function start() {
 			if (!ready || running)
@@ -179,7 +166,6 @@
 				return this.id !== 'project' && $(this).css('display') !== 'none';
 			}).get();
 
-			// Project pages only get the dark theme.
 				if (!sections.length)
 					return;
 
@@ -250,13 +236,11 @@
 			player.grounded = !drop;
 		}
 
-		// Only when the switch is flipped; while playing, the scrolling is left to you.
 		function showSpawn() {
 			if (levels.length)
 				window.scrollTo(0, Math.max(0, levels[currentIndex()].floor.top - window.innerHeight * 0.6));
 		}
 
-	// Levels. Each section has a floor above it, and slabs leading up to its star.
 
 		function layout() {
 			var rect = sections[0].getBoundingClientRect(),
@@ -302,7 +286,6 @@
 			mainSize = { width: main.offsetWidth, height: main.offsetHeight };
 		}
 
-		// Only rebuilds the slabs when the page has really changed size.
 		function onMainResize() {
 			var main = $('#main')[0];
 
@@ -338,7 +321,6 @@
 			};
 		}
 
-		// An open floor stops short on the star's side, leaving a gap to drop through.
 		function shapeFloor(level, index) {
 			var open = isOpen(index);
 
@@ -369,7 +351,6 @@
 			$('<div class="game-arrow"></div>').css({ left: center - 14, top: level.floor.top - 34 }).appendTo($layer);
 		}
 
-	// Stars.
 
 		function checkStar() {
 			var level = levels[state.unlocked],
@@ -405,7 +386,6 @@
 				say('You unlocked everything!');
 		}
 
-		// Messages clear themselves so they don't sit on top of the page.
 		function say(text) {
 			$message.text(text);
 			window.clearTimeout(messageTimer);
@@ -418,7 +398,6 @@
 			$count.text(state.unlocked + ' / ' + sections.length);
 		}
 
-	// Locked sections show still symbols. Once unlocked, each word changes back when it is on screen.
 
 		function randomSymbols(length) {
 			var text = '';
@@ -507,7 +486,6 @@
 			}
 		}
 
-		// Started a few at a time so a whole screen of words doesn't land on one frame.
 		function startVisibleWords(time) {
 			var scroll = window.pageYOffset,
 				limit = window.innerHeight * 0.92,
@@ -524,7 +502,6 @@
 			});
 		}
 
-		// Sweeps left to right, each word fading out of its symbols just in time to finish together.
 		function startWord(word, time) {
 			var across = clamp((word.left - bounds.left) / (bounds.right - bounds.left), 0, 1),
 				delay = (scrambleTime - fadeTime) * (0.64 + 0.27 * across + 0.09 * Math.random());
@@ -571,7 +548,6 @@
 			scrambled.slice().forEach(restoreText);
 		}
 
-	// Movement and animation.
 
 		function frame(time) {
 			var dt;
@@ -610,7 +586,6 @@
 			player.y += player.vy * dt;
 			player.grounded = false;
 
-			// Slabs only catch you from above, so you can jump up through them.
 				if (player.vy >= 0)
 					slabs.forEach(function(slab) {
 						if (player.x + player.width - 6 > slab.left
@@ -666,7 +641,6 @@
 			}), { duration: duration });
 		}
 
-	// Load.
 
 		buildInterface();
 		applyTheme();
@@ -674,7 +648,6 @@
 		$(document).on('portfolio:rendered', function() {
 			ready = true;
 
-			// Fetched and decoded ahead of time so the first switch-on doesn't stutter.
 			if (document.fonts)
 				document.fonts.load("8px 'Xirod'");
 

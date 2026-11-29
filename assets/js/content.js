@@ -1,8 +1,3 @@
-/*
-	Fills the page from content.json.
-	The home page lists the projects; index.html?p=<project> shows one project on its own.
-	With ?preview in the URL it shows draft content sent by the admin page instead.
-*/
 
 (function($) {
 
@@ -25,7 +20,6 @@
 		uploads = {},
 		previewProject = null;
 
-	// Helpers.
 
 		function esc(value) {
 			return String(value == null ? '' : value).replace(/[&<>"']/g, function(ch) {
@@ -33,17 +27,22 @@
 			});
 		}
 
-		// Blank lines start a new paragraph; single line breaks are kept.
 		function paragraphs(text) {
 			return String(text || '')
 				.split(/\n\s*\n/)
 				.map(function(p) { return p.trim(); })
 				.filter(Boolean)
-				.map(function(p) { return '<p>' + esc(p).replace(/\n/g, '<br />') + '</p>'; })
+				.map(function(p) {
+					var lines = p.split('\n').map(function(line) { return line.trim(); });
+
+					if (lines.every(function(line) { return /^-\s+/.test(line); }))
+						return '<ul class="bullets">' + lines.map(function(line) { return '<li>' + esc(line.replace(/^-\s+/, '')) + '</li>'; }).join('') + '</ul>';
+
+					return '<p>' + esc(p).replace(/\n/g, '<br />') + '</p>';
+				})
 				.join('');
 		}
 
-		// Files picked in the admin page but not saved yet are previewed from memory.
 		function asset(path) {
 			return uploads[path] || path || '';
 		}
@@ -57,7 +56,6 @@
 			if (/^[^\s@\/:]+@[^\s@\/]+\.[^\s@\/]+$/.test(link))
 				return 'mailto:' + link;
 
-			// "linkedin.com/in/me" -> "https://linkedin.com/in/me", but leave "files/resume.pdf" alone.
 			if (!/^[a-z][a-z0-9+.-]*:/i.test(link)
 			&&	/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(link)
 			&&	!/^[^\/]+\.(pdf|jpe?g|png|gif|webp|svg|html?|json|txt|docx?|mp4|webm|mov)$/i.test(link))
@@ -82,7 +80,6 @@
 			}) + '")';
 		}
 
-		// Address name for each project, from its title ("Exo Skeleton" -> "exo-skeleton").
 		function projectSlugs(items) {
 			var used = {};
 
@@ -100,7 +97,6 @@
 			});
 		}
 
-		// Links to a project or back home. The admin preview follows them without leaving the page.
 		function projectLink(slugs, index) {
 			return ' href="?p=' + encodeURIComponent(slugs[index]) + '" data-project="' + index + '"';
 		}
@@ -157,7 +153,6 @@
 				+ caption + '</div>';
 		}
 
-		// Shape of a photo or video as width / height, from "9:16", "720x1280" or a number; 0 when unknown.
 		function ratio(value) {
 			var m = String(value || '').match(/^\s*([\d.]+)\s*[:x\/]\s*([\d.]+)\s*$/i),
 				r = m ? parseFloat(m[1]) / parseFloat(m[2]) : parseFloat(value);
@@ -165,7 +160,6 @@
 			return r > 0.1 && r < 10 ? r : 0;
 		}
 
-		// One photo or video in a flowing gallery: each keeps its own shape, so nothing is cropped.
 		function flowItem(m) {
 			var level = parseFloat(m.brightness),
 				dim = level > 0 ? 'filter: brightness(' + (level / 100) + ');' : '',
@@ -191,13 +185,40 @@
 				+ caption + '</div>';
 		}
 
-		// Lays flowing galleries out in rows that fill the width, every item in a row the same height.
+		function flowSections(media) {
+			var html = '',
+				heading = null,
+				items = [];
+
+			function close() {
+				if (items.length)
+					html += (heading ? '<h3 class="flow-heading">' + esc(heading) + '</h3>' : '') + '<div class="flow">' + items.join('') + '</div>';
+				items = [];
+			}
+
+			media.forEach(function(m) {
+				var section = m.section || '';
+
+				if (section !== heading) {
+					close();
+					heading = section;
+				}
+
+				items.push(flowItem(m));
+			});
+
+			close();
+
+			return html;
+		}
+
 		function layoutFlow() {
 			$('#project .flow').each(function() {
 				var box = this,
-					width = box.clientWidth,
+					width = Math.floor(box.getBoundingClientRect().width) - 1,
 					gap = parseFloat(getComputedStyle(box).columnGap) || 0,
-					target = width < 600 ? 230 : 340,
+					base = width < 600 ? 230 : 340,
+					target = base,
 					rows = [],
 					row = [],
 					last;
@@ -212,7 +233,11 @@
 					return (width - gap * (items.length - 1)) / total;
 				}
 
-				// The picture gets the row's height; a caption, if any, sits underneath it.
+				var all = $(box).children('.flow-item').get(),
+					average = all.reduce(function(sum, el) { return sum + shape(el); }, 0) / (all.length || 1);
+
+				target *= Math.min(1, 1.3 / average);
+
 				function place(items, h) {
 					items.forEach(function(el) {
 						el.style.width = Math.floor(shape(el) * h) + 'px';
@@ -230,8 +255,7 @@
 					if (after > target)
 						return;
 
-					// Close the row where its height lands nearest the target.
-					if (row.length > 1 && before <= target * 1.35 && Math.abs(before - target) < Math.abs(after - target)) {
+					if (row.length > 1 && before <= target * (row.length === 2 ? 1.2 : 1.35) && Math.abs(before - target) < Math.abs(after - target)) {
 						row.pop();
 						rows.push(row);
 						row = [this];
@@ -248,7 +272,6 @@
 					row = [];
 				});
 
-				// A short last row joins the row above when that still leaves the items a good size (never under 180px tall).
 				if (row.length && rows.length && height(rows[rows.length - 1].concat(row)) >= Math.max(target * 0.6, 180)) {
 					rows[rows.length - 1] = rows[rows.length - 1].concat(row);
 					row = [];
@@ -258,13 +281,11 @@
 					place(items, height(items));
 				});
 
-				// A last row stays near the usual size; when it is the only row, it may grow to fill the width.
 				if (row.length)
-					place(row, Math.min(rows.length ? target : target * 1.5, height(row)));
+					place(row, Math.min(rows.length ? base : base * 1.25, height(row)));
 			});
 		}
 
-		// Items without a saved shape take it from the file once it loads.
 		function learnShapes() {
 			$('#project .flow-item[data-ratio="0"]').each(function() {
 				var item = this,
@@ -290,7 +311,6 @@
 			});
 		}
 
-		// A cover video plays on a loop on the card, with the cover image showing until it loads.
 		function cardMedia(item) {
 			if (item.coverVideo && !calm)
 				return '<video data-src="' + esc(href(item.coverVideo)) + '"' + (item.image ? ' poster="' + esc(asset(item.image)) + '"' : '')
@@ -299,7 +319,6 @@
 			return item.image ? '<img src="' + esc(asset(item.image)) + '" alt="' + esc(item.title) + '" loading="lazy" />' : '';
 		}
 
-		// Looping videos load as they come near the screen and pause when they leave it.
 		function watchLoopingVideos() {
 			if (coverObserver)
 				coverObserver.disconnect();
@@ -337,18 +356,16 @@
 				+ '<p class="caption">' + caption + '</p></div>';
 		}
 
-	// Render.
 
 		function render() {
 			var c = content,
 				header = c.header || {},
-				items = (c.projects && c.projects.items) || [],
+				items = ((c.projects && c.projects.items) || []).filter(function(item) { return preview || item.visibility !== 'hidden'; }),
 				slugs = projectSlugs(items),
 				background = header.background ? cssUrl(asset(header.background)) : 'none',
 				layers = 'url("' + overlay + '"), linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), ' + background,
 				index;
 
-			// Header.
 				$('#portfolio-theme').text(
 					'#header { background-image: ' + layers + '; }' +
 					'@media screen and (max-width: 980px) { #footer { background-image: ' + layers + '; } }'
@@ -359,7 +376,6 @@
 					'<h1><strong>' + esc(header.name) + '</strong>' + (header.tagline ? '<span class="tagline">' + esc(header.tagline) + '</span>' : '') + '</h1>'
 				);
 
-			// Footer.
 				$('#social').html((c.social || []).filter(function(s) { return s.url; }).map(function(s) {
 					var p = platforms[s.platform] || platforms.website;
 					return '<li>' + link(s.url, '<span class="label">' + p.label + '</span>', 'icon ' + p.icon) + '</li>';
@@ -367,7 +383,6 @@
 
 				$('#copyright').html('&copy; ' + esc(header.name));
 
-			// Main.
 				if (preview)
 					index = previewProject != null && previewProject < items.length ? previewProject : null;
 				else
@@ -398,7 +413,6 @@
 			document.title = header.name || 'Portfolio';
 			$('#project').hide().empty();
 
-			// About.
 				$('#one').html(
 					(about.heading ? '<header class="major"><h2>' + esc(about.heading) + '</h2></header>' : '') +
 					paragraphs(about.text) +
@@ -407,7 +421,6 @@
 						: '')
 				).toggle(!!(about.heading || about.text));
 
-			// Projects.
 				$('#two').html(
 					(projects.heading ? '<h2>' + esc(projects.heading) + '</h2>' : '') +
 					'<div class="row">' +
@@ -426,7 +439,6 @@
 
 				watchLoopingVideos();
 
-			// Education, leadership and so on.
 				$('#resume').html(
 					(resume.heading ? '<h2>' + esc(resume.heading) + '</h2>' : '') +
 					groups.map(function(group) {
@@ -444,13 +456,11 @@
 					}).join('')
 				).toggle(groups.length > 0);
 
-			// Certifications.
 				$('#certifications').html(
 					(certs.heading ? '<h2>' + esc(certs.heading) + '</h2>' : '') +
 					'<div class="cert-row">' + certItems.map(certItem).join('') + '</div>'
 				).toggle(certItems.length > 0);
 
-			// Contact.
 				if (contact.email)
 					details.push(['solid fa-envelope', 'Email', '<a href="mailto:' + esc(contact.email) + '">' + esc(contact.email) + '</a>']);
 
@@ -481,13 +491,11 @@
 				+ '</div></div>';
 		}
 
-		// Leads with what you did: **double stars** in the write-up mark the words to stand out.
 		function renderShowcase(item) {
 			var media = item.media || [],
 				videos = media.filter(function(m) { return m.type === 'video'; }),
 				photos = media.filter(function(m) { return m.type !== 'video'; }),
 				stats = (item.stats || []).filter(function(s) { return s.value; }),
-				// A single extra video sits under the main one at full width, not alone in a row of tall boxes.
 				stacked = videos.length === 2;
 
 			return '<div class="showcase-intro' + (stats.length ? '' : ' single') + '"><div class="showcase-role"><h3>What I did</h3>'
@@ -505,7 +513,6 @@
 				+ showcaseBlock(photos.length > 1 ? 'Photos' : 'The event', photos.length > 1 ? 'photo-grid' : 'photos', photos);
 		}
 
-		// The project's link plus any extra buttons, such as slides or a demo.
 		function projectButtons(item) {
 			var buttons = (item.link ? [{ url: item.link, label: item.linkLabel || 'Visit project' }] : [])
 				.concat((item.links || []).filter(function(b) { return b.url; }));
@@ -542,12 +549,11 @@
 				back +
 				'<header class="major">' + (item.eyebrow ? '<p class="eyebrow">' + esc(item.eyebrow) + '</p>' : '') + '<h2>' + esc(item.title) + '</h2></header>' +
 				(item.image && showText && !flow ? '<span class="image fit cover' + (showcase ? ' banner' : '') + '"><img src="' + esc(asset(item.image)) + '" alt="" /></span>' : '') +
-				// In a flowing page the cover opens full size, so a diagram can be read.
 				(item.image && item.layout === 'flow' ? '<div class="media media-photo flow-cover"><a href="' + esc(asset(item.image)) + '" class="image fit cover"><img src="' + esc(asset(item.image)) + '" alt="" /></a><p class="caption">' + esc(item.title) + '</p></div>' : '') +
 				(showText && !showcase ? '<div class="project-text">' + paragraphs(item.details || item.description).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</div>' : '') +
 				(showcase ? '' : projectButtons(item)) +
 				(showcase ? renderShowcase(item) : '') +
-				(flow && (item.media || []).length ? '<div class="flow">' + item.media.map(flowItem).join('') + '</div>' : '') +
+				(flow && (item.media || []).length ? flowSections(item.media) : '') +
 				(!showcase && !flow && (item.media || []).length
 					? '<div class="gallery' + (grid ? ' grid' : '') + '"><div class="row ' + (grid ? '' : 'gtr-50 ') + 'gtr-uniform">'
 						+ item.media.map(function(m) { return mediaItem(m, grid); }).join('')
@@ -559,7 +565,6 @@
 				'</ul>'
 			).show();
 
-			// A phone-shaped or square video shows at full height in the middle instead of in a wide black box.
 			$('#project .gallery:not(.grid) video').each(function() {
 				var video = this;
 
@@ -578,7 +583,6 @@
 			watchLoopingVideos();
 		}
 
-	// Lightbox for project and certificate photos.
 
 		function initGallery() {
 			$('#main').poptrox({
@@ -596,7 +600,6 @@
 			});
 		}
 
-	// Videos open in a pop-up styled like the photo one, which can't play video files itself.
 
 		function openVideo($link) {
 			var $popup = $('<div class="video-popup poptrox-overlay"><div class="poptrox-popup">'
@@ -630,9 +633,7 @@
 			$('body').append($popup);
 		}
 
-	// Load.
 
-		// Flowing galleries re-fit their rows when the window changes size.
 		(function() {
 			var timer;
 
@@ -642,7 +643,6 @@
 			});
 		})();
 
-		// Browsers pause silent videos in hidden tabs, so start them again on the way back.
 		document.addEventListener('visibilitychange', function() {
 			if (!document.hidden)
 				$('#main video[data-near]').each(function() {
@@ -674,7 +674,6 @@
 					window.scrollTo(0, 0);
 			});
 
-			// Project and back links switch the preview; other links would leave the page being edited.
 				$(document).on('click', 'a', function(event) {
 					var $a = $(this);
 

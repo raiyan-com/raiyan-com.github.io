@@ -1,14 +1,11 @@
-// Misc.
 	$misc: (
 		z-index-base:		10000
 	);
 
-// Duration.
 	$duration: (
 		transition:			0.2s
 	);
 
-// Size.
 	$size: (
 		border-radius:		0.35em,
 		element-height:		2.75em,
@@ -16,7 +13,6 @@
 		container-width:	100%
 	);
 
-// Font.
 	$font: (
 		family:				('Source Sans Pro', Helvetica, sans-serif),
 		family-fixed:		('Courier New', monospace),
@@ -24,7 +20,6 @@
 		weight-bold:		400
 	);
 
-// Palette.
 	$palette: (
 		bg:					#fff,
 		fg:					#a2a2a2,

@@ -16,7 +16,6 @@
 $size-header-width: 35%;
 $size-header-pad: 4em;
 
-// Breakpoints.
 
 	@include breakpoints((
 		xlarge:  ( 1281px,  1800px ),
@@ -26,7 +25,6 @@ $size-header-pad: 4em;
 		xsmall:  ( null,    480px  ),
 	));
 
-// Reset.
 // Based on meyerweb.com/eric/tools/css/reset (v2.0 | 20110126 | License: public domain)
 
 	html, body, div, span, applet, object,
@@ -97,10 +95,7 @@ $size-header-pad: 4em;
 		appearance: none;
 	}
 
-/* Basic */
 
-	// Set box model to border-box.
-	// Based on css-tricks.com/inheriting-box-sizing-probably-slightly-better-best-practice
 		html {
 			box-sizing: border-box;
 		}
@@ -112,7 +107,6 @@ $size-header-pad: 4em;
 	body {
 		background: _palette(bg);
 
-		// Stops initial animations until page loads.
 			&.is-preload {
 				*, *:before, *:after {
 					@include vendor('animation', 'none !important');
@@ -214,7 +208,6 @@ $size-header-pad: 4em;
 		border: 0;
 		border-bottom: solid 2px _palette(border);
 
-		// This is the *only* instance where we need to rely on margin collapse.
 		margin: _size(element-margin) 0;
 
 		&.major {
@@ -265,7 +258,6 @@ $size-header-pad: 4em;
 		text-align: right;
 	}
 
-/* Container */
 
 	.container {
 		margin: 0 auto;
@@ -306,7 +298,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Row */
 
 	.row {
 		@include html-grid(2.5em);
@@ -332,7 +323,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Section/Article */
 
 	section, article {
 		&.special {
@@ -374,7 +364,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Form */
 
 	form {
 		margin: 0 0 _size(element-margin) 0;
@@ -539,7 +528,6 @@ $size-header-pad: 4em;
 		opacity: 1.0;
 	}
 
-/* Box */
 
 	.box {
 		border-radius: _size(border-radius);
@@ -560,7 +548,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Icon */
 
 	.icon {
 		@include icon;
@@ -588,7 +575,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Image */
 
 	.image {
 		border-radius: _size(border-radius);
@@ -696,7 +682,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* List */
 
 	ol {
 		list-style: decimal;
@@ -737,7 +722,6 @@ $size-header-pad: 4em;
 		margin: 0 0 _size(element-margin) 0;
 	}
 
-/* Icons */
 
 	ul.icons {
 		cursor: default;
@@ -760,7 +744,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Labeled Icons */
 
 	ul.labeled-icons {
 		list-style: none;
@@ -791,7 +774,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Actions */
 
 	ul.actions {
 		@include vendor('display', 'flex');
@@ -887,7 +869,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Table */
 
 	.table-wrapper {
 		-webkit-overflow-scrolling: touch;
@@ -963,7 +944,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Button */
 
 	input[type="submit"],
 	input[type="reset"],
@@ -1044,7 +1024,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Work Item */
 
 	.work-item {
 		margin: 0 0 _size(element-margin) 0;
@@ -1065,7 +1044,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Header */
 
 	#header {
 		@include vendor('display', 'flex');
@@ -1118,7 +1096,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Footer */
 
 	#footer {
 		.icons {
@@ -1156,7 +1133,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Main */
 
 	#main {
 		margin-left: $size-header-width;
@@ -1177,7 +1153,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Poptrox */
 
 	@include keyframes('spin') {
 		0% { @include vendor('transform', 'rotate(0deg)'); }
@@ -1320,7 +1295,6 @@ $size-header-pad: 4em;
 		}
 	}
 
-/* Touch */
 
 	body.is-touch {
 
@@ -1351,11 +1325,9 @@ $size-header-pad: 4em;
 
 	}
 
-/* XLarge */
 
 	@include breakpoint('<=xlarge') {
 
-		/* Basic */
 
 			body, input, select, textarea {
 				font-size: 12pt;
@@ -1363,14 +1335,12 @@ $size-header-pad: 4em;
 
 	}
 
-/* Large */
 
 	@include breakpoint('<=large') {
 
 		$size-header-width: 30%;
 		$size-header-pad: 3em;
 
-		/* Header */
 
 			#header {
 				padding: ($size-header-pad * 2) $size-header-pad $size-header-pad $size-header-pad;
@@ -1389,7 +1359,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Footer */
 
 			#footer {
 				.copyright {
@@ -1403,7 +1372,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Main */
 
 			#main {
 				margin-left: $size-header-width;
@@ -1414,13 +1382,11 @@ $size-header-pad: 4em;
 
 	}
 
-/* Medium */
 
 	@include breakpoint('<=medium') {
 
 		$size-header-pad: 4em;
 
-		/* Basic */
 
 			h1, h2, h3, h4, h5, h6 {
 				br {
@@ -1428,7 +1394,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* List */
 
 			ul {
 				&.icons {
@@ -1440,7 +1405,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Header */
 
 			#header {
 				background-attachment:	scroll;
@@ -1463,7 +1427,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Footer */
 
 			#footer {
 				background-attachment:	scroll;
@@ -1496,7 +1459,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Main */
 
 			#main {
 				margin: 0;
@@ -1506,13 +1468,11 @@ $size-header-pad: 4em;
 
 	}
 
-/* Small */
 
 	@include breakpoint('<=small') {
 
 		$size-header-pad: 1.5em;
 
-		/* Basic */
 
 			h1 {
 				font-size: 1.5em;
@@ -1526,7 +1486,6 @@ $size-header-pad: 4em;
 				font-size: 1em;
 			}
 
-		/* Section/Article */
 
 			section, article {
 				&.special {
@@ -1542,7 +1501,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* List */
 
 			ul {
 				&.labeled-icons {
@@ -1556,7 +1514,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Header */
 
 			#header {
 				padding: ($size-header-pad * 1.5) $size-header-pad;
@@ -1566,13 +1523,11 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Footer */
 
 			#footer {
 				padding: ($size-header-pad * 1.5) $size-header-pad;
 			}
 
-		/* Main */
 
 			#main {
 				padding: ($size-header-pad * 1.5) $size-header-pad (($size-header-pad * 1.5) - _size(element-margin)) $size-header-pad;
@@ -1583,7 +1538,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Poptrox */
 
 			.poptrox-popup {
 				border-radius: 0;
@@ -1598,13 +1552,11 @@ $size-header-pad: 4em;
 
 	}
 
-/* XSmall */
 
 	@include breakpoint('<=xsmall') {
 
 		$size-header-pad: 1.5em;
 
-		/* Header */
 
 			#header {
 				padding: ($size-header-pad * 3) $size-header-pad;
@@ -1616,7 +1568,6 @@ $size-header-pad: 4em;
 				}
 			}
 
-		/* Footer */
 
 			#footer {
 				.copyright {
