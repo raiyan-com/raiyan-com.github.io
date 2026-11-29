@@ -7,7 +7,7 @@
 	},
 	"about": {
 		"heading": "About Myself",
-		"text": "I'm a computer science student at Essex County College working across wearable robotics, embedded AI, and human sensing. I built an untethered situational awareness system for a wearable exoskeleton, running real-time hazard detection on an NVIDIA Jetson Orin Nano, and deployed it in a 6-participant study. As an undergraduate research assistant at NJIT's AnyMotion Lab, I collected synchronized human-motion data from 20 participants.\n\nI work in Python, C++, Java, and Unity, with hands-on experience in motion capture, EMG, IMUs, and eye tracking. Right now I'm developing an eye-tracking VR training simulation of the Leica BLK2GO 3D scanner, which an NJIT professor has adopted for a civil engineering course.",
+		"text": "I'm a computer science student at Essex County College working across wearable robotics, embedded AI, and human sensing. As an undergraduate research assistant at NJIT's AnyMotion Lab, I collected synchronized human-motion data from 20 participants.\n\nI work in Python, C++, Java, and Unity, with hands-on experience in motion capture, EMG, IMUs, and eye tracking. Right now I'm developing an eye-tracking VR training simulation of the Leica BLK2GO 3D scanner, which an NJIT professor has adopted for a civil engineering course.",
 		"buttonLabel": "",
 		"buttonLink": ""
 	},
@@ -30,69 +30,6 @@
 				"link": "",
 				"linkLabel": "",
 				"eyebrow": "Independent Research, Oct 2026 – Present"
-			},
-			{
-				"title": "Exoskeleton Situational Awareness System",
-				"description": "A fully untethered safety system for a wearable exoskeleton, with real-time hazard detection, posture tracking, and haptic and audio alerts.",
-				"image": "images/uploads/exoskeleton-diagram.png",
-				"details": "A fully untethered safety system for a wearable exoskeleton: **YOLOv11 hazard detection** and **IMU posture tracking** on a Jetson Orin Nano, with haptic and audio alerts. Deployed in a **6-participant** situational awareness study.",
-				"media": [
-					{
-						"type": "video",
-						"src": "videos/exo-study.mp4",
-						"caption": "",
-						"preview": "videos/loops/exo-study.mp4",
-						"ratio": "9:16"
-					},
-					{
-						"type": "video",
-						"src": "videos/exo-live.mp4",
-						"caption": "",
-						"preview": "videos/loops/exo-live.mp4",
-						"ratio": "9:16"
-					},
-					{
-						"type": "video",
-						"src": "videos/exo-signs.mp4",
-						"caption": "",
-						"preview": "videos/loops/exo-signs.mp4",
-						"ratio": "9:16"
-					},
-					{
-						"type": "image",
-						"src": "images/uploads/exo-bench.jpg",
-						"caption": "",
-						"ratio": "4:3"
-					},
-					{
-						"type": "image",
-						"src": "images/uploads/exo-hardware.jpg",
-						"caption": "",
-						"ratio": "3:4"
-					},
-					{
-						"type": "image",
-						"src": "images/uploads/exo-slip.jpg",
-						"caption": "",
-						"ratio": "3:4"
-					},
-					{
-						"type": "image",
-						"src": "images/uploads/exo-stand.jpg",
-						"caption": "",
-						"ratio": "3:4"
-					},
-					{
-						"type": "image",
-						"src": "images/uploads/exo-setup.jpg",
-						"caption": "",
-						"ratio": "4:3"
-					}
-				],
-				"link": "",
-				"linkLabel": "",
-				"layout": "flow",
-				"eyebrow": "Independent Research, Jul 2026 – Oct 2026"
 			},
 			{
 				"title": "AnyMotion Lab, NJIT",
