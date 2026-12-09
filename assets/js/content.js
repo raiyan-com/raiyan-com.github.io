@@ -311,9 +311,9 @@
 			});
 		}
 
-		function cardMedia(item) {
+		function cardMedia(item, full) {
 			if (item.coverVideo && !calm)
-				return '<video data-src="' + esc(href(item.coverVideo)) + '"' + (item.image ? ' poster="' + esc(asset(item.image)) + '"' : '')
+				return '<video data-src="' + esc(href(full ? item.coverVideo : item.coverPreview || item.coverVideo)) + '"' + (item.image ? ' poster="' + esc(asset(item.image)) + '"' : '')
 					+ ' muted loop playsinline aria-label="' + esc(item.title) + '"></video>';
 
 			return item.image ? '<img src="' + esc(asset(item.image)) + '" alt="' + esc(item.title) + '" loading="lazy" />' : '';
@@ -549,7 +549,8 @@
 				back +
 				'<header class="major">' + (item.eyebrow ? '<p class="eyebrow">' + esc(item.eyebrow) + '</p>' : '') + '<h2>' + esc(item.title) + '</h2></header>' +
 				(item.image && showText && !flow ? '<span class="image fit cover' + (showcase ? ' banner' : '') + '"><img src="' + esc(asset(item.image)) + '" alt="" /></span>' : '') +
-				(item.image && item.layout === 'flow' ? '<div class="media media-photo flow-cover"><a href="' + esc(asset(item.image)) + '" class="image fit cover"><img src="' + esc(asset(item.image)) + '" alt="" /></a><p class="caption">' + esc(item.title) + '</p></div>' : '') +
+				(item.coverVideo && !calm && item.layout === 'flow' ? '<div class="media media-video flow-cover">' + cardMedia(item, true) + (item.coverNote ? '<p class="cover-note">' + esc(item.coverNote) + '</p>' : '') + '</div>' : '') +
+				(item.image && item.layout === 'flow' && !(item.coverVideo && !calm) ? '<div class="media media-photo flow-cover"><a href="' + esc(asset(item.image)) + '" class="image fit cover"><img src="' + esc(asset(item.image)) + '" alt="" /></a><p class="caption">' + esc(item.title) + '</p>' + (item.coverNote ? '<p class="cover-note">' + esc(item.coverNote) + '</p>' : '') + '</div>' : '') +
 				(showText && !showcase ? '<div class="project-text">' + paragraphs(item.details || item.description).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</div>' : '') +
 				(showcase ? '' : projectButtons(item)) +
 				(showcase ? renderShowcase(item) : '') +

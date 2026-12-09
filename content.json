@@ -33,43 +33,41 @@
 						"src": "videos/leica-class-1.mp4",
 						"caption": "",
 						"preview": "videos/loops/leica-class-1.mp4",
-						"ratio": "9:16",
-						"section": "In an NJIT civil engineering class"
+						"ratio": "9:16"
 					},
 					{
 						"type": "video",
 						"src": "videos/leica-class-2.mp4",
 						"caption": "",
 						"preview": "videos/loops/leica-class-2.mp4",
-						"ratio": "9:16",
-						"section": "In an NJIT civil engineering class"
+						"ratio": "9:16"
 					},
 					{
 						"type": "image",
 						"src": "images/uploads/leica-class-photo-1.jpg",
 						"caption": "",
-						"ratio": "1500:2000",
-						"section": "In an NJIT civil engineering class"
+						"ratio": "1500:2000"
 					},
 					{
 						"type": "image",
 						"src": "images/uploads/leica-class-photo-2.jpg",
 						"caption": "",
-						"ratio": "1500:2000",
-						"section": "In an NJIT civil engineering class"
+						"ratio": "1500:2000"
 					},
 					{
 						"type": "image",
 						"src": "images/uploads/leica-class-photo-4.jpg",
 						"caption": "",
-						"ratio": "2000:1500",
-						"section": "In an NJIT civil engineering class"
+						"ratio": "2000:1500"
 					}
 				],
 				"link": "",
 				"linkLabel": "",
 				"eyebrow": "Independent Research, Oct 2026 – Present",
-				"layout": "flow"
+				"layout": "flow",
+				"coverVideo": "videos/leica-cover.mp4",
+				"coverPreview": "videos/loops/leica-cover.mp4",
+				"coverNote": "A real point cloud scanned in the VR simulation, turning between true colour and height colour."
 			},
 			{
 				"title": "AnyMotion Lab, NJIT",
